@@ -15,42 +15,46 @@ import { Pterodactyl } from '@entities/Pterodactyl';
 type Obstacle = Cactus | Pterodactyl;
 
 export class SpawnerSystem {
-  private nextSpawnX = 0;
-  private spawnedOnce = false;
+  private pendingSpawnX: number | null = null;
 
   constructor(private readonly loader: AssetLoader) {}
 
   reset(): void {
-    this.nextSpawnX = 0;
-    this.spawnedOnce = false;
+    this.pendingSpawnX = null;
   }
 
   spawn(obstacles: Obstacle[], worldSpeed: number): void {
     const speedAbs = Math.abs(worldSpeed);
-    if (!this.spawnedOnce) {
-      if (obstacles.length === 0) {
+
+    if (obstacles.length === 0) {
+      if (this.pendingSpawnX === null) {
         const startX = VIEWPORT_WIDTH + FIRST_OBSTACLE_DELAY;
         this.createOne(obstacles, startX);
-        this.spawnedOnce = true;
-        this.scheduleNext(speedAbs, startX);
+        this.pendingSpawnX = startX;
       }
       return;
     }
 
-    const last = obstacles.reduce((acc, o) => (o.x > acc.x ? o : acc), obstacles[0]);
-    if (!last) return;
-    if (last.x <= this.nextSpawnX) {
+    const rightmost = obstacles.reduce((acc, o) => (o.x > acc.x ? o : acc), obstacles[0]);
+
+    if (this.pendingSpawnX === null) {
+      this.scheduleAfter(rightmost, speedAbs);
+    }
+
+    if (this.pendingSpawnX !== null && rightmost.x <= this.pendingSpawnX) {
       const startX = VIEWPORT_WIDTH + 80;
       this.createOne(obstacles, startX);
-      this.scheduleNext(speedAbs, startX);
+      this.pendingSpawnX = startX;
+      const created = obstacles[obstacles.length - 1];
+      this.scheduleAfter(created, speedAbs);
     }
   }
 
-  private scheduleNext(speedAbs: number, fromX: number): void {
+  private scheduleAfter(last: Obstacle, speedAbs: number): void {
     const minGap = Math.max(MIN_OBSTACLE_GAP, speedAbs * OBSTACLE_GAP_SPEED_FACTOR);
     const maxGap = Math.max(MAX_OBSTACLE_GAP, minGap * 1.6);
     const gap = minGap + Math.random() * (maxGap - minGap);
-    this.nextSpawnX = fromX - gap;
+    this.pendingSpawnX = last.x - gap;
   }
 
   private createOne(obstacles: Obstacle[], x: number): void {

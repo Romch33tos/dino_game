@@ -33,6 +33,7 @@ export class UIManager {
 
     this.bindButtons();
     this.subscribeBus();
+    this.onState(GameState.MENU);
     this.updateMuteButton();
   }
 
@@ -96,5 +97,6 @@ export class UIManager {
 
   showLoading(): void {
     this.loading.classList.remove('hidden');
+    this.onState(GameState.MENU);
   }
 }
