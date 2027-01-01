@@ -1,4 +1,4 @@
-import type { CollisionPadding, PteroElevation } from '@types/game.types';
+import type { CollisionPadding, PteroElevation } from '@app-types/game.types';
 
 export const VIEWPORT_WIDTH = 600;
 export const VIEWPORT_HEIGHT = 400;
@@ -13,7 +13,6 @@ export const WORLD_SPEED_INCREMENT = 6;
 export const MAX_WORLD_SPEED = -1400;
 export const GRAVITY = 2520;
 export const JUMP_VELOCITY = -840;
-export const DINO_MIN_JUMP_Y = DINO_BASE_Y - 140;
 
 export const SCORE_RATE = 10;
 export const POINT_MILESTONE = 100;
