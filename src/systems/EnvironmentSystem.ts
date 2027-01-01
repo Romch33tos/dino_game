@@ -6,8 +6,6 @@ import {
   DAY_NIGHT_CYCLE_SECONDS,
   GROUND_COLOR_DAY,
   GROUND_COLOR_NIGHT,
-  GROUND_SEGMENTS,
-  GROUND_SEGMENT_WIDTH,
   GROUND_Y,
   SKY_DAY_BOTTOM,
   SKY_DAY_TOP,
@@ -62,7 +60,7 @@ export class EnvironmentSystem {
     for (let i = 0; i < count; i += 1) {
       this.specks.push({
         x: Math.random() * VIEWPORT_WIDTH,
-        y: GROUND_Y + 4 + Math.random() * 20,
+        y: GROUND_Y + 4 + Math.random() * (VIEWPORT_HEIGHT - GROUND_Y - 6),
         w: 2 + Math.floor(Math.random() * 4),
         h: 1 + Math.floor(Math.random() * 2),
       });
@@ -168,13 +166,5 @@ export class EnvironmentSystem {
 
   getNightFactorPublic(): number {
     return this.getNightFactor();
-  }
-
-  static getSegmentCount(): number {
-    return GROUND_SEGMENTS;
-  }
-
-  static getSegmentWidth(): number {
-    return GROUND_SEGMENT_WIDTH;
   }
 }
