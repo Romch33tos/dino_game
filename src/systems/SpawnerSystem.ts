@@ -27,11 +27,11 @@ export class SpawnerSystem {
     const speedAbs = Math.abs(worldSpeed);
 
     if (obstacles.length === 0) {
-      if (this.pendingSpawnX === null) {
-        const startX = VIEWPORT_WIDTH + FIRST_OBSTACLE_DELAY;
-        this.createOne(obstacles, startX);
-        this.pendingSpawnX = startX;
-      }
+      this.pendingSpawnX = null;
+      const startX = VIEWPORT_WIDTH + FIRST_OBSTACLE_DELAY;
+      this.createOne(obstacles, startX);
+      const created = obstacles[obstacles.length - 1];
+      if (created) this.scheduleAfter(created, speedAbs);
       return;
     }
 
@@ -44,9 +44,8 @@ export class SpawnerSystem {
     if (this.pendingSpawnX !== null && rightmost.x <= this.pendingSpawnX) {
       const startX = VIEWPORT_WIDTH + 80;
       this.createOne(obstacles, startX);
-      this.pendingSpawnX = startX;
       const created = obstacles[obstacles.length - 1];
-      this.scheduleAfter(created, speedAbs);
+      if (created) this.scheduleAfter(created, speedAbs);
     }
   }
 
