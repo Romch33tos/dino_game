@@ -1,0 +1,45 @@
+import type { CollisionPadding, Rect } from '@types/game.types';
+
+export abstract class Entity {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  width: number;
+  height: number;
+  padding: CollisionPadding;
+
+  protected constructor(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    padding: CollisionPadding,
+  ) {
+    this.x = x;
+    this.y = y;
+    this.vx = 0;
+    this.vy = 0;
+    this.width = width;
+    this.height = height;
+    this.padding = padding;
+  }
+
+  abstract update(dt: number): void;
+  abstract render(ctx: CanvasRenderingContext2D): void;
+
+  getHitbox(): Rect {
+    const padX = this.width * this.padding.horizontal;
+    const padY = this.height * this.padding.vertical;
+    return {
+      x: this.x - this.width / 2 + padX,
+      y: this.y - this.height / 2 + padY,
+      width: this.width - padX * 2,
+      height: this.height - padY * 2,
+    };
+  }
+
+  isOffscreen(margin = 100): boolean {
+    return this.x + this.width / 2 < -margin;
+  }
+}
