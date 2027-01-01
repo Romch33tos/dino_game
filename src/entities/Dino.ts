@@ -1,8 +1,8 @@
 import {
   DINO_ANIM_FRAME_INTERVAL,
+  DINO_BASE_BOTTOM,
   DINO_BASE_X,
-  DINO_BASE_Y,
-  DINO_DUCK_Y,
+  DINO_DUCK_BOTTOM,
   DINO_PADDING_DUCK,
   DINO_PADDING_JUMP,
   DINO_PADDING_RUN,
@@ -23,12 +23,12 @@ export class Dino extends Entity {
 
   constructor(private readonly loader: AssetLoader) {
     const idle = loader.getImage(DINO_ASSETS.idle.key);
-    super(DINO_BASE_X, DINO_BASE_Y, idle.width, idle.height, DINO_PADDING_RUN);
+    super(DINO_BASE_X, 0, idle.width, idle.height, DINO_PADDING_RUN);
+    this.bottom = DINO_BASE_BOTTOM;
   }
 
   reset(): void {
     this.x = DINO_BASE_X;
-    this.y = DINO_BASE_Y;
     this.vx = 0;
     this.vy = 0;
     this.state = DinoState.RUN;
@@ -39,6 +39,7 @@ export class Dino extends Entity {
     const idle = this.loader.getImage(DINO_ASSETS.idle.key);
     this.width = idle.width;
     this.height = idle.height;
+    this.bottom = DINO_BASE_BOTTOM;
   }
 
   jump(): void {
@@ -46,9 +47,10 @@ export class Dino extends Entity {
       this.state = DinoState.JUMP;
       this.vy = JUMP_VELOCITY;
       this.padding = DINO_PADDING_JUMP;
-      this.y = Math.min(this.y, DINO_BASE_Y);
-      this.width = this.loader.getImage(DINO_ASSETS.idle.key).width;
-      this.height = this.loader.getImage(DINO_ASSETS.idle.key).height;
+      const idle = this.loader.getImage(DINO_ASSETS.idle.key);
+      this.width = idle.width;
+      this.height = idle.height;
+      if (this.bottom > DINO_BASE_BOTTOM) this.bottom = DINO_BASE_BOTTOM;
     }
   }
 
@@ -58,7 +60,7 @@ export class Dino extends Entity {
       const duck = this.loader.getImage(DINO_ASSETS.duck[0].key);
       this.width = duck.width;
       this.height = duck.height;
-      this.y = DINO_DUCK_Y;
+      this.bottom = DINO_DUCK_BOTTOM;
       this.padding = DINO_PADDING_DUCK;
     }
   }
@@ -69,7 +71,7 @@ export class Dino extends Entity {
       const idle = this.loader.getImage(DINO_ASSETS.idle.key);
       this.width = idle.width;
       this.height = idle.height;
-      this.y = DINO_BASE_Y;
+      this.bottom = DINO_BASE_BOTTOM;
       this.padding = DINO_PADDING_RUN;
     }
   }
@@ -79,7 +81,7 @@ export class Dino extends Entity {
     const dead = this.loader.getImage(DINO_ASSETS.dead.key);
     this.width = dead.width;
     this.height = dead.height;
-    this.y = Math.min(this.y + this.height / 2, DINO_BASE_Y);
+    this.bottom = DINO_BASE_BOTTOM;
   }
 
   update(dt: number): void {
@@ -88,14 +90,15 @@ export class Dino extends Entity {
     if (this.state === DinoState.JUMP) {
       this.vy += GRAVITY * dt;
       this.y += this.vy * dt;
-      if (this.y >= DINO_BASE_Y) {
-        this.y = DINO_BASE_Y;
+      if (this.bottom >= DINO_BASE_BOTTOM) {
+        this.bottom = DINO_BASE_BOTTOM;
         this.vy = 0;
         this.state = DinoState.RUN;
         this.padding = DINO_PADDING_RUN;
         const idle = this.loader.getImage(DINO_ASSETS.idle.key);
         this.width = idle.width;
         this.height = idle.height;
+        this.bottom = DINO_BASE_BOTTOM;
       }
     }
 
@@ -127,10 +130,6 @@ export class Dino extends Entity {
     const x = this.x - this.width / 2;
     const y = this.y - this.height / 2;
     ctx.drawImage(img, Math.round(x), Math.round(y));
-  }
-
-  getVerticalCenter(): number {
-    return this.y;
   }
 
   getScreenX(): number {
