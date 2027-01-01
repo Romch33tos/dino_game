@@ -38,10 +38,10 @@
   border-color: var(--accent-hover);
 }
 
-.btn-mute {
+.btn-mute,
+.btn-fullscreen {
   position: absolute;
   top: 10px;
-  left: 12px;
   width: 40px;
   height: 40px;
   font-size: 18px;
@@ -54,6 +54,22 @@
   justify-content: center;
 }
 
-.btn-mute:hover {
+.btn-mute {
+  left: 12px;
+}
+
+.btn-fullscreen {
+  left: 62px;
+}
+
+.btn-mute:hover,
+.btn-fullscreen:hover {
   border-color: var(--accent);
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .btn-mute,
+  .btn-fullscreen {
+    top: env(safe-area-inset-top, 10px);
+  }
 }
