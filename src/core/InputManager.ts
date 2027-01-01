@@ -1,5 +1,10 @@
 import type { EventBus } from '@core/EventBus';
 
+function isInteractiveTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  return Boolean(target.closest('.overlay, button, .btn, .btn-mute'));
+}
+
 export class InputManager {
   private downPressed = false;
   private touchStartY = 0;
@@ -52,6 +57,7 @@ export class InputManager {
 
   private onPointerDown = (e: PointerEvent): void => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (isInteractiveTarget(e.target)) return;
     this.bus.emit('input:jump', undefined);
   };
 
@@ -60,6 +66,7 @@ export class InputManager {
   private onTouchStart = (e: TouchEvent): void => {
     const t = e.changedTouches[0];
     if (!t) return;
+    if (isInteractiveTarget(e.target)) return;
     this.touchId = t.identifier;
     this.touchStartX = t.clientX;
     this.touchStartY = t.clientY;
