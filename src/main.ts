@@ -8,7 +8,7 @@ import { InputManager } from '@core/InputManager';
 import { StorageManager } from '@core/StorageManager';
 import { GameEngine } from '@game/GameEngine';
 import { UIManager } from '@ui/UIManager';
-import { GameState } from '@types/game.types';
+import { GameState } from '@app-types/game.types';
 
 function getCanvas(): HTMLCanvasElement {
   const canvas = document.getElementById('game-canvas');
@@ -41,7 +41,7 @@ async function bootstrap(): Promise<void> {
 
   await loader.loadAll();
 
-  const engine = new GameEngine(canvas, loader, audio, storage, bus, input);
+  const engine = new GameEngine(canvas, loader, audio, storage, bus);
 
   const loop = new GameLoop(
     (dt) => engine.update(dt),
