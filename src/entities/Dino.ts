@@ -3,7 +3,6 @@ import {
   DINO_BASE_X,
   DINO_BASE_Y,
   DINO_DUCK_Y,
-  DINO_MIN_JUMP_Y,
   DINO_PADDING_DUCK,
   DINO_PADDING_JUMP,
   DINO_PADDING_RUN,
@@ -14,7 +13,7 @@ import {
 import { DINO_ASSETS } from '@config/assets.manifest';
 import type { AssetLoader } from '@core/AssetLoader';
 import { Entity } from '@entities/Entity';
-import { DinoState } from '@types/game.types';
+import { DinoState } from '@app-types/game.types';
 
 export class Dino extends Entity {
   state: DinoState = DinoState.RUN;
@@ -114,7 +113,7 @@ export class Dino extends Entity {
     }
   }
 
-  render(ctx: CanvasRenderingContext2D): void {
+  render(ctx: CanvasRenderingContext2D, _loader: AssetLoader): void {
     let img: HTMLImageElement;
     if (this.state === DinoState.DEAD) {
       img = this.loader.getImage(DINO_ASSETS.dead.key);
