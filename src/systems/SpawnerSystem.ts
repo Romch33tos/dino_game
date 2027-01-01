@@ -15,62 +15,59 @@ import { Pterodactyl } from '@entities/Pterodactyl';
 type Obstacle = Cactus | Pterodactyl;
 
 export class SpawnerSystem {
-  private pendingSpawnX: number | null = null;
-  private lastSpawned: Obstacle | null = null;
+  private distanceSinceSpawn = 0;
+  private nextGap: number | null = null;
+  private waitingFirst = true;
 
   constructor(private readonly loader: AssetLoader) {}
 
   reset(): void {
-    this.pendingSpawnX = null;
-    this.lastSpawned = null;
+    this.distanceSinceSpawn = 0;
+    this.nextGap = null;
+    this.waitingFirst = true;
   }
 
-  spawn(obstacles: Obstacle[], worldSpeed: number): void {
+  spawn(obstacles: Obstacle[], worldSpeed: number, dt: number): void {
     const speedAbs = Math.abs(worldSpeed);
+    this.distanceSinceSpawn += speedAbs * dt;
 
-    if (obstacles.length === 0 || !this.lastSpawned || !obstacles.includes(this.lastSpawned)) {
-      this.lastSpawned = null;
-      this.pendingSpawnX = null;
-      const startX = VIEWPORT_WIDTH + FIRST_OBSTACLE_DELAY;
-      const created = this.createOne(obstacles, startX);
-      this.lastSpawned = created;
-      this.scheduleAfter(startX, speedAbs);
+    const hasFresh = obstacles.some((o) => o.x > VIEWPORT_WIDTH - 40);
+    if (hasFresh) return;
+
+    if (this.waitingFirst) {
+      if (this.distanceSinceSpawn >= FIRST_OBSTACLE_DELAY) {
+        this.createOne(obstacles, VIEWPORT_WIDTH + 80);
+        this.distanceSinceSpawn = 0;
+        this.waitingFirst = false;
+        this.nextGap = null;
+      }
       return;
     }
 
-    if (this.pendingSpawnX === null) {
-      this.scheduleAfter(this.lastSpawned.x, speedAbs);
-      return;
+    if (this.nextGap === null) {
+      this.nextGap = this.computeGap(speedAbs);
     }
 
-    const hasJustSpawned = obstacles.some((o) => o.x > VIEWPORT_WIDTH - 40);
-    if (hasJustSpawned) return;
-
-    if (this.lastSpawned.x <= this.pendingSpawnX) {
-      const startX = VIEWPORT_WIDTH + 80;
-      const created = this.createOne(obstacles, startX);
-      this.lastSpawned = created;
-      this.scheduleAfter(startX, speedAbs);
+    if (this.distanceSinceSpawn >= this.nextGap) {
+      this.createOne(obstacles, VIEWPORT_WIDTH + 80);
+      this.distanceSinceSpawn = 0;
+      this.nextGap = null;
     }
   }
 
-  private scheduleAfter(fromX: number, speedAbs: number): void {
+  private computeGap(speedAbs: number): number {
     const minGap = Math.max(MIN_OBSTACLE_GAP, speedAbs * OBSTACLE_GAP_SPEED_FACTOR);
     const maxGap = Math.max(MAX_OBSTACLE_GAP, minGap * 1.6);
-    const gap = minGap + Math.random() * (maxGap - minGap);
-    this.pendingSpawnX = fromX - gap;
+    return minGap + Math.random() * (maxGap - minGap);
   }
 
-  private createOne(obstacles: Obstacle[], x: number): Obstacle {
-    let created: Obstacle;
+  private createOne(obstacles: Obstacle[], x: number): void {
     if (Math.random() < PTERO_SPAWN_CHANCE) {
       const elev = PTERO_ELEVATIONS[Math.floor(Math.random() * PTERO_ELEVATIONS.length)];
-      created = new Pterodactyl(this.loader, x, elev.y, elev.dodgeableByDuck);
+      obstacles.push(new Pterodactyl(this.loader, x, elev.y, elev.dodgeableByDuck));
     } else {
       const variant = Math.floor(Math.random() * CACTUS_ASSETS.length);
-      created = new Cactus(this.loader, x, variant);
+      obstacles.push(new Cactus(this.loader, x, variant));
     }
-    obstacles.push(created);
-    return created;
   }
 }
