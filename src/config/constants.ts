@@ -23,7 +23,6 @@ export const DINO_ANIM_FRAME_INTERVAL = 4;
 export const PTERO_ANIM_FRAME_INTERVAL = 10;
 
 export const PTERO_SPAWN_CHANCE = 0.25;
-export const OBSTACLE_SPAWN_X = VIEWPORT_WIDTH + 50;
 export const MIN_OBSTACLE_GAP = 420;
 export const MAX_OBSTACLE_GAP = 780;
 export const OBSTACLE_GAP_SPEED_FACTOR = 0.75;
