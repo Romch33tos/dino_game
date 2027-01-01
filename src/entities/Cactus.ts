@@ -2,7 +2,7 @@ import { CACTUS_ASSETS } from '@config/assets.manifest';
 import { CACTUS_PADDING, GROUND_Y } from '@config/constants';
 import type { AssetLoader } from '@core/AssetLoader';
 import { Entity } from '@entities/Entity';
-import { ObstacleKind } from '@types/game.types';
+import { ObstacleKind } from '@app-types/game.types';
 
 export class Cactus extends Entity {
   readonly kind = ObstacleKind.CACTUS;
