@@ -18,6 +18,45 @@ function getCanvas(): HTMLCanvasElement {
   return canvas;
 }
 
+function setupFullscreenButton(): void {
+  const btn = document.getElementById('btn-fullscreen');
+  if (!(btn instanceof HTMLButtonElement)) return;
+
+  const isMobile = window.matchMedia('(max-width: 900px)').matches;
+
+  const updateLabel = (): void => {
+    const active = Boolean(document.fullscreenElement);
+    btn.textContent = active ? '⤢' : '⛶';
+    btn.setAttribute('aria-pressed', String(active));
+  };
+
+  const toggleFullscreen = async (): Promise<void> => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch {
+      // Fullscreen API недоступен
+    }
+  };
+
+  btn.addEventListener('click', () => {
+    void toggleFullscreen();
+  });
+
+  document.addEventListener('fullscreenchange', updateLabel);
+
+  if (isMobile) {
+    btn.style.display = 'flex';
+  }
+
+  updateLabel();
+
+  void navigator;
+}
+
 async function bootstrap(): Promise<void> {
   const bus = new EventBus();
   const storage = new StorageManager();
@@ -30,6 +69,7 @@ async function bootstrap(): Promise<void> {
   ui.showLoading();
 
   input.attach();
+  setupFullscreenButton();
 
   const unlockAudio = (): void => {
     audio.unlock();
