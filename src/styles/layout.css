@@ -1,0 +1,40 @@
+.game-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+}
+
+.game-stage {
+  position: relative;
+  width: 600px;
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--bg-stage);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@media (max-width: 640px) {
+  .game-shell {
+    padding: 8px;
+  }
+}
+
+@media (max-height: 480px) {
+  .game-stage {
+    max-height: 100%;
+    width: auto;
+  }
+}
