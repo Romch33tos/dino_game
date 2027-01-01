@@ -1,5 +1,5 @@
 import type { Dino } from '@entities/Dino';
-import { DinoState, ObstacleKind, type Rect } from '@types/game.types';
+import { DinoState, ObstacleKind, type Rect } from '@app-types/game.types';
 import type { Cactus } from '@entities/Cactus';
 import type { Pterodactyl } from '@entities/Pterodactyl';
 
