@@ -1,4 +1,4 @@
-import type { SoundAsset, SpriteAsset } from '@types/game.types';
+import type { SoundAsset, SpriteAsset } from '@app-types/game.types';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -69,5 +69,4 @@ export type SpriteKey =
   | (typeof PTERO_ASSETS)[number]['key']
   | (typeof CLOUD_ASSETS)[number]['key'];
 
-export type SoundKey =
-  | (typeof SOUND_ASSETS)[number]['key'];
+export type SoundKey = (typeof SOUND_ASSETS)[number]['key'];

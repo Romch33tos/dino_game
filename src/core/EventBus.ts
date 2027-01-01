@@ -1,9 +1,5 @@
-import type { EventHandler, GameEventKey, GameEvents } from '@types/game.types';
+import type { EventHandler, GameEventKey, GameEvents } from '@app-types/game.types';
 
-/**
- * Типизированная шина событий.
- * Связывает ядро игры, звук, UI и системы без прямых зависимостей.
- */
 export class EventBus {
   private readonly handlers = new Map<GameEventKey, Set<EventHandler<unknown>>>();
 

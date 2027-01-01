@@ -1,6 +1,6 @@
 import type { EventBus } from '@core/EventBus';
 import type { AudioManager } from '@core/AudioManager';
-import { GameState } from '@types/game.types';
+import { GameState } from '@app-types/game.types';
 
 export class UIManager {
   private readonly menu: HTMLElement;

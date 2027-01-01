@@ -12,7 +12,7 @@ export default defineConfig({
       '@systems': fileURLToPath(new URL('./src/systems', import.meta.url)),
       '@game': fileURLToPath(new URL('./src/game', import.meta.url)),
       '@ui': fileURLToPath(new URL('./src/ui', import.meta.url)),
-      '@types': fileURLToPath(new URL('./src/types', import.meta.url)),
+      '@app-types': fileURLToPath(new URL('./src/types', import.meta.url)),
     },
   },
   build: {

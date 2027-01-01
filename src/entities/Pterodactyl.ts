@@ -2,7 +2,7 @@ import { PTERO_ASSETS } from '@config/assets.manifest';
 import { PTERO_ANIM_FRAME_INTERVAL, PTERO_PADDING } from '@config/constants';
 import type { AssetLoader } from '@core/AssetLoader';
 import { Entity } from '@entities/Entity';
-import { ObstacleKind } from '@types/game.types';
+import { ObstacleKind } from '@app-types/game.types';
 
 export class Pterodactyl extends Entity {
   readonly kind = ObstacleKind.PTERODACTYL;

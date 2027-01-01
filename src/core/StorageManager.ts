@@ -1,5 +1,5 @@
 import { STORAGE_KEY_HIGH_SCORE, STORAGE_KEY_SETTINGS } from '@config/constants';
-import type { HighScoreData, UserSettings } from '@types/game.types';
+import type { HighScoreData, UserSettings } from '@app-types/game.types';
 
 export class StorageManager {
   loadHighScore(): number {
@@ -19,7 +19,7 @@ export class StorageManager {
       const data: HighScoreData = { score: Math.max(0, Math.floor(score)) };
       localStorage.setItem(STORAGE_KEY_HIGH_SCORE, JSON.stringify(data));
     } catch {
-      // localStorage недоступен — игнорируем.
+      // ignore
     }
   }
 
@@ -38,7 +38,7 @@ export class StorageManager {
     try {
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
     } catch {
-      // игнорируем
+      // ignore
     }
   }
 }

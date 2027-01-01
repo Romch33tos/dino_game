@@ -14,7 +14,6 @@ import {
 import type { AssetLoader } from '@core/AssetLoader';
 import type { AudioManager } from '@core/AudioManager';
 import type { EventBus } from '@core/EventBus';
-import type { InputManager } from '@core/InputManager';
 import type { StorageManager } from '@core/StorageManager';
 import { Cactus } from '@entities/Cactus';
 import { Dino } from '@entities/Dino';
@@ -23,7 +22,7 @@ import { CollisionSystem } from '@systems/CollisionSystem';
 import { EnvironmentSystem } from '@systems/EnvironmentSystem';
 import { ParticleSystem } from '@systems/ParticleSystem';
 import { SpawnerSystem } from '@systems/SpawnerSystem';
-import { DinoState, GameState } from '@types/game.types';
+import { DinoState, GameState } from '@app-types/game.types';
 
 type Obstacle = Cactus | Pterodactyl;
 
@@ -51,7 +50,6 @@ export class GameEngine {
     private readonly audio: AudioManager,
     private readonly storage: StorageManager,
     private readonly bus: EventBus,
-    private readonly input: InputManager,
   ) {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D context недоступен');
@@ -227,12 +225,11 @@ export class GameEngine {
     this.env.render(ctx);
 
     for (const o of this.obstacles) {
-      if (o instanceof Cactus) o.render(ctx, this.loader);
-      else o.render(ctx, this.loader);
+      o.render(ctx, this.loader);
     }
 
     this.particles.render(ctx);
-    this.dino.render(ctx);
+    this.dino.render(ctx, this.loader);
 
     ctx.restore();
   }
