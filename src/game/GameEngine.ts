@@ -63,7 +63,7 @@ export class GameEngine {
     this.highScore = this.storage.loadHighScore();
 
     this.subscribeInput();
-    this.setState(GameState.MENU);
+    this.emitState();
   }
 
   private subscribeInput(): void {
@@ -104,8 +104,11 @@ export class GameEngine {
     if (this.state === GameState.PLAYING) this.dino.stopDuck();
   }
 
+  private emitState(): void {
+    this.bus.emit('state:changed', { from: this.state, to: this.state });
+  }
+
   setState(next: GameState): void {
-    if (this.state === next) return;
     const from = this.state;
     this.state = next;
     this.bus.emit('state:changed', { from, to: next });
