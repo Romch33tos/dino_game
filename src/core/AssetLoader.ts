@@ -1,11 +1,7 @@
 import { ALL_ASSETS } from '@config/assets.manifest';
 import type { EventBus } from '@core/EventBus';
-import type { LoadProgress, SoundAsset, SpriteAsset } from '@types/game.types';
+import type { LoadProgress, SoundAsset, SpriteAsset } from '@app-types/game.types';
 
-/**
- * Загружает все спрайты (HTMLImageElement) и звуки (HTMLAudioElement).
- * Эмитит события `asset:progress`, `asset:loaded`, `asset:error`.
- */
 export class AssetLoader {
   private readonly images = new Map<string, HTMLImageElement>();
   private readonly sounds = new Map<string, HTMLAudioElement>();
@@ -19,10 +15,10 @@ export class AssetLoader {
   async loadAll(): Promise<void> {
     const tasks: Promise<void>[] = [];
     for (const asset of ALL_ASSETS) {
-      if ('width' in asset || this.isSprite(asset)) {
-        tasks.push(this.loadImage(asset as SpriteAsset));
+      if (this.isSprite(asset)) {
+        tasks.push(this.loadImage(asset));
       } else {
-        tasks.push(this.loadSound(asset as SoundAsset));
+        tasks.push(this.loadSound(asset));
       }
     }
     await Promise.all(tasks);
@@ -69,7 +65,6 @@ export class AssetLoader {
       }, { once: true });
       audio.src = asset.path;
       audio.load();
-      // Страховка: если событие не придёт за 3 секунды, считаем загруженным.
       window.setTimeout(done, 3000);
     });
   }
