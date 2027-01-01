@@ -2,13 +2,20 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#1a1d28" />
     <title>Динозаврик</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <main class="game-shell">
-      <div class="game-stage">
+      <div class="game-stage" id="game-stage">
         <canvas id="game-canvas" width="600" height="400" aria-label="Игровое поле"></canvas>
 
         <div id="screen-loading" class="overlay overlay-loading">
@@ -64,6 +71,7 @@
         </div>
 
         <button id="btn-mute" class="btn-mute" type="button" aria-label="Звук">🔊</button>
+        <button id="btn-fullscreen" class="btn-fullscreen" type="button" aria-label="Полный экран">⛶</button>
       </div>
     </main>
 

@@ -4,9 +4,11 @@ export const VIEWPORT_WIDTH = 600;
 export const VIEWPORT_HEIGHT = 400;
 
 export const GROUND_Y = 315;
-export const DINO_BASE_Y = 310;
-export const DINO_DUCK_Y = 320;
+export const GROUND_HEIGHT = VIEWPORT_HEIGHT - GROUND_Y;
+
 export const DINO_BASE_X = 100;
+export const DINO_BASE_BOTTOM = GROUND_Y;
+export const DINO_DUCK_BOTTOM = GROUND_Y;
 
 export const INITIAL_WORLD_SPEED = -450;
 export const WORLD_SPEED_INCREMENT = 6;

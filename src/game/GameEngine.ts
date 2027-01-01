@@ -1,6 +1,6 @@
 import {
   DINO_BASE_X,
-  DINO_BASE_Y,
+  GROUND_Y,
   INITIAL_WORLD_SPEED,
   MAX_WORLD_SPEED,
   POINT_MILESTONE,
@@ -182,8 +182,8 @@ export class GameEngine {
     this.particles.update(
       dt,
       this.dino.state === DinoState.RUN,
-      DINO_BASE_X,
-      DINO_BASE_Y + 18,
+      DINO_BASE_X - 10,
+      GROUND_Y - 2,
       this.worldSpeed,
     );
 

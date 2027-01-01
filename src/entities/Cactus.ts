@@ -11,8 +11,9 @@ export class Cactus extends Entity {
   constructor(loader: AssetLoader, x: number, variant: number) {
     const asset = CACTUS_ASSETS[variant % CACTUS_ASSETS.length];
     const img = loader.getImage(asset.key);
-    super(x, GROUND_Y - img.height / 2, img.width, img.height, CACTUS_PADDING);
+    super(x, 0, img.width, img.height, CACTUS_PADDING);
     this.spriteKey = asset.key;
+    this.bottom = GROUND_Y;
   }
 
   update(dt: number): void {
@@ -22,7 +23,7 @@ export class Cactus extends Entity {
   render(ctx: CanvasRenderingContext2D, loader: AssetLoader): void {
     const img = loader.getImage(this.spriteKey);
     const x = this.x - this.width / 2;
-    const y = this.y - this.height / 2;
+    const y = this.bottom - this.height;
     ctx.drawImage(img, Math.round(x), Math.round(y));
   }
 }
