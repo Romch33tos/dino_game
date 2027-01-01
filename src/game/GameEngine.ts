@@ -175,7 +175,7 @@ export class GameEngine {
       this.worldSpeed = Math.max(MAX_WORLD_SPEED, this.worldSpeed - WORLD_SPEED_INCREMENT);
     }
 
-    this.spawner.spawn(this.obstacles, this.worldSpeed);
+    this.spawner.spawn(this.obstacles, this.worldSpeed, dt);
 
     const hit = CollisionSystem.check(this.dino, this.obstacles);
     if (hit) {
