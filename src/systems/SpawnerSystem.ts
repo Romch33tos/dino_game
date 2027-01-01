@@ -1,5 +1,6 @@
 import { CACTUS_ASSETS } from '@config/assets.manifest';
 import {
+  FIRST_OBSTACLE_DELAY,
   MAX_OBSTACLE_GAP,
   MIN_OBSTACLE_GAP,
   OBSTACLE_GAP_SPEED_FACTOR,
@@ -16,30 +17,39 @@ type Obstacle = Cactus | Pterodactyl;
 
 export class SpawnerSystem {
   private nextSpawnX = 0;
+  private spawnedOnce = false;
 
   constructor(private readonly loader: AssetLoader) {}
 
   reset(): void {
     this.nextSpawnX = 0;
+    this.spawnedOnce = false;
   }
 
   spawn(obstacles: Obstacle[], worldSpeed: number): void {
     const speedAbs = Math.abs(worldSpeed);
-    if (obstacles.length === 0) {
-      this.createOne(obstacles, OBSTACLE_SPAWN_X);
-      this.scheduleNext(speedAbs, OBSTACLE_SPAWN_X);
+    if (!this.spawnedOnce) {
+      if (obstacles.length === 0) {
+        const startX = VIEWPORT_WIDTH + FIRST_OBSTACLE_DELAY;
+        this.createOne(obstacles, startX);
+        this.spawnedOnce = true;
+        this.scheduleNext(speedAbs, startX);
+      }
       return;
     }
+
     const last = obstacles.reduce((acc, o) => (o.x > acc.x ? o : acc), obstacles[0]);
+    if (!last) return;
     if (last.x <= this.nextSpawnX) {
-      this.createOne(obstacles, OBSTACLE_SPAWN_X);
-      this.scheduleNext(speedAbs, OBSTACLE_SPAWN_X);
+      const startX = VIEWPORT_WIDTH + 80;
+      this.createOne(obstacles, startX);
+      this.scheduleNext(speedAbs, startX);
     }
   }
 
   private scheduleNext(speedAbs: number, fromX: number): void {
     const minGap = Math.max(MIN_OBSTACLE_GAP, speedAbs * OBSTACLE_GAP_SPEED_FACTOR);
-    const maxGap = Math.max(MAX_OBSTACLE_GAP, minGap * 1.4);
+    const maxGap = Math.max(MAX_OBSTACLE_GAP, minGap * 1.6);
     const gap = minGap + Math.random() * (maxGap - minGap);
     this.nextSpawnX = fromX - gap;
   }
@@ -54,13 +64,5 @@ export class SpawnerSystem {
       const cactus = new Cactus(this.loader, x, variant);
       obstacles.push(cactus);
     }
-  }
-
-  static filterOffscreen<T extends { x: number; width: number }>(obstacles: T[]): T[] {
-    return obstacles.filter((o) => o.x + o.width / 2 > -100);
-  }
-
-  static isScreenRight(x: number): boolean {
-    return x > VIEWPORT_WIDTH + 200;
   }
 }
