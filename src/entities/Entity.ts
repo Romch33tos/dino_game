@@ -1,4 +1,5 @@
-import type { CollisionPadding, Rect } from '@types/game.types';
+import type { AssetLoader } from '@core/AssetLoader';
+import type { CollisionPadding, Rect } from '@app-types/game.types';
 
 export abstract class Entity {
   x: number;
@@ -26,7 +27,7 @@ export abstract class Entity {
   }
 
   abstract update(dt: number): void;
-  abstract render(ctx: CanvasRenderingContext2D): void;
+  abstract render(ctx: CanvasRenderingContext2D, loader: AssetLoader): void;
 
   getHitbox(): Rect {
     const padX = this.width * this.padding.horizontal;
