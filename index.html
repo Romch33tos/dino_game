@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Динозаврик</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <div class="game-stage">
+        <canvas id="game-canvas" width="600" height="400" aria-label="Игровое поле"></canvas>
+
+        <div id="screen-loading" class="overlay overlay-loading">
+          <p class="loading-text">Загрузка…</p>
+          <div class="loading-track"><div id="loading-bar" class="loading-bar"></div></div>
+        </div>
+
+        <div id="hud" class="hud hidden">
+          <div class="hud-stat">Счёт: <span id="hud-score">0</span></div>
+          <div class="hud-stat">Рекорд: <span id="hud-highscore">0</span></div>
+        </div>
+
+        <div id="screen-menu" class="overlay hidden">
+          <h1 class="title">Динозаврик</h1>
+          <p class="subtitle">Р-р-р! Нажмите пробел, чтобы начать!</p>
+          <div class="menu-buttons">
+            <button id="btn-start" class="btn btn-primary" type="button">Старт</button>
+            <button id="btn-help" class="btn" type="button">Как играть?</button>
+            <button id="btn-about" class="btn" type="button">Об игре</button>
+          </div>
+        </div>
+
+        <div id="screen-help" class="overlay hidden">
+          <h2 class="overlay-title">Как играть?</h2>
+          <ul class="help-list">
+            <li>Пробел / клик / тап — прыжок и старт игры.</li>
+            <li>Удерживайте ↓ или свайп вниз — присед.</li>
+            <li>Отпустите ↓ — вернуться к бегу.</li>
+            <li>Перепрыгивайте кактусы и уворачивайтесь от птеродактилей.</li>
+            <li>Клик мышкой на экране Game Over — начать заново.</li>
+          </ul>
+          <button id="btn-help-back" class="btn" type="button">Назад</button>
+        </div>
+
+        <div id="screen-about" class="overlay hidden">
+          <h2 class="overlay-title">Об игре</h2>
+          <p class="about-text">
+            Игра «Динозаврик» разработана как индивидуальный проект по дисциплине
+            «Информационные системы и технологии». Управляйте динозавриком,
+            преодолевая препятствия, и постарайтесь набрать как можно больше очков!
+          </p>
+          <button id="btn-about-back" class="btn" type="button">Назад</button>
+        </div>
+
+        <div id="screen-gameover" class="overlay hidden">
+          <h2 class="overlay-title">Конец игры!</h2>
+          <p class="gameover-score">Счёт: <span id="gameover-score">0</span></p>
+          <p id="gameover-record" class="gameover-record">Рекорд: 0</p>
+          <div class="menu-buttons">
+            <button id="btn-restart" class="btn btn-primary" type="button">Играть снова</button>
+            <button id="btn-gameover-menu" class="btn" type="button">В меню</button>
+          </div>
+        </div>
+
+        <button id="btn-mute" class="btn-mute" type="button" aria-label="Звук">🔊</button>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
