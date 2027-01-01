@@ -1,4 +1,4 @@
-import { CACTUS_ASSETS, PTERO_ASSETS } from '@config/assets.manifest';
+import { CACTUS_ASSETS } from '@config/assets.manifest';
 import {
   MAX_OBSTACLE_GAP,
   MIN_OBSTACLE_GAP,
