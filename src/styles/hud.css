@@ -1,7 +1,7 @@
 .hud {
   position: absolute;
-  top: 10px;
-  right: 12px;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -20,4 +20,10 @@
 
 .hud-stat span {
   color: var(--accent);
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .hud {
+    font-size: 13px;
+  }
 }
