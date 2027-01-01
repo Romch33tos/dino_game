@@ -11,8 +11,8 @@ export const DINO_BASE_BOTTOM = GROUND_Y;
 export const DINO_DUCK_BOTTOM = GROUND_Y;
 
 export const INITIAL_WORLD_SPEED = -450;
-export const WORLD_SPEED_INCREMENT = 6;
-export const MAX_WORLD_SPEED = -1400;
+export const WORLD_SPEED_INCREMENT = 5;
+export const MAX_WORLD_SPEED = -1100;
 export const GRAVITY = 2520;
 export const JUMP_VELOCITY = -840;
 
@@ -22,11 +22,12 @@ export const POINT_MILESTONE = 100;
 export const DINO_ANIM_FRAME_INTERVAL = 4;
 export const PTERO_ANIM_FRAME_INTERVAL = 10;
 
-export const PTERO_SPAWN_CHANCE = 0.3;
+export const PTERO_SPAWN_CHANCE = 0.25;
 export const OBSTACLE_SPAWN_X = VIEWPORT_WIDTH + 50;
-export const MIN_OBSTACLE_GAP = 260;
-export const MAX_OBSTACLE_GAP = 480;
-export const OBSTACLE_GAP_SPEED_FACTOR = 0.55;
+export const MIN_OBSTACLE_GAP = 420;
+export const MAX_OBSTACLE_GAP = 780;
+export const OBSTACLE_GAP_SPEED_FACTOR = 0.75;
+export const FIRST_OBSTACLE_DELAY = 700;
 
 export const PTERO_ELEVATIONS: readonly PteroElevation[] = [
   { y: 240, dodgeableByDuck: true },
