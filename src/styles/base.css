@@ -1,0 +1,46 @@
+:root {
+  --bg-page: #1a1d28;
+  --bg-stage: #f7f7f7;
+  --fg-main: #16181d;
+  --fg-muted: #4b5260;
+  --accent: #e07a2f;
+  --accent-hover: #c9681f;
+  --border: #d0d3da;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --font-main: 'Courier New', 'Courier', monospace;
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--fg-main);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
