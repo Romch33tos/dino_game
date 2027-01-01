@@ -1,0 +1,93 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: rgba(247, 247, 247, 0.92);
+  text-align: center;
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-loading {
+  background: var(--bg-stage);
+  z-index: 30;
+}
+
+.loading-text {
+  font-size: 18px;
+  color: var(--fg-main);
+}
+
+.loading-track {
+  width: 220px;
+  height: 10px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.loading-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+.title {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--fg-main);
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--fg-muted);
+}
+
+.overlay-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--fg-main);
+}
+
+.help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg-main);
+  text-align: left;
+}
+
+.help-list li::before {
+  content: '▸ ';
+  color: var(--accent);
+}
+
+.about-text {
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fg-main);
+}
+
+.gameover-score {
+  font-size: 18px;
+  color: var(--fg-main);
+}
+
+.gameover-record {
+  font-size: 15px;
+  color: var(--fg-muted);
+}
