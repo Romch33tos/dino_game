@@ -4,8 +4,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: rgba(247, 247, 247, 0.92);
+  padding: 16px;
+  background: rgba(247, 247, 247, 0.94);
   text-align: center;
   z-index: 10;
   overflow-y: auto;
@@ -46,31 +46,33 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  max-width: 420px;
-  padding: 22px 24px;
+  max-width: 380px;
+  padding: 18px 18px 20px;
   background: #ffffff;
   border: 2px solid var(--border);
   border-radius: 16px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  margin: auto;
 }
 
 .title {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   color: var(--fg-main);
+  line-height: 1.15;
 }
 
 .subtitle {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--fg-muted);
 }
 
 .overlay-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--fg-main);
 }
@@ -78,10 +80,10 @@
 .help-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-width: 460px;
-  font-size: 14px;
-  line-height: 1.5;
+  gap: 6px;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--fg-main);
   text-align: left;
 }
@@ -92,10 +94,11 @@
 }
 
 .about-text {
-  max-width: 480px;
-  font-size: 14px;
-  line-height: 1.6;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--fg-main);
+  text-align: left;
 }
 
 .gameover-score {
@@ -104,14 +107,22 @@
 }
 
 .gameover-record {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--fg-muted);
 }
 
-@media (max-height: 420px) {
+@media (max-width: 900px) {
+  .overlay {
+    position: fixed;
+    inset: 0;
+    padding: 20px 16px;
+    background: rgba(247, 247, 247, 0.97);
+  }
+
   .menu-card {
-    padding: 14px 18px;
-    gap: 10px;
+    max-width: 340px;
+    padding: 20px 16px;
+    gap: 12px;
   }
 
   .title {
@@ -121,9 +132,53 @@
   .overlay-title {
     font-size: 20px;
   }
+}
+
+@media (max-width: 420px) {
+  .menu-card {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .menu-buttons {
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 460px) {
+  .menu-card {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .overlay-title {
+    font-size: 18px;
+  }
 
   .help-list {
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .btn {
+    padding: 9px 14px;
     font-size: 13px;
-    gap: 5px;
   }
 }
