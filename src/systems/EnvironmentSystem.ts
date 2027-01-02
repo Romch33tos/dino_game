@@ -6,6 +6,10 @@ import {
   DAY_NIGHT_CYCLE_SECONDS,
   GROUND_COLOR_DAY,
   GROUND_COLOR_NIGHT,
+  GROUND_LINE_DAY,
+  GROUND_LINE_NIGHT,
+  GROUND_SPECK_DAY,
+  GROUND_SPECK_NIGHT,
   GROUND_Y,
   SKY_DAY_BOTTOM,
   SKY_DAY_TOP,
@@ -55,13 +59,13 @@ export class EnvironmentSystem {
   }
 
   private initSpecks(): void {
-    const count = 24;
+    const count = 36;
     this.specks = [];
     for (let i = 0; i < count; i += 1) {
       this.specks.push({
         x: Math.random() * VIEWPORT_WIDTH,
-        y: GROUND_Y + 4 + Math.random() * (VIEWPORT_HEIGHT - GROUND_Y - 6),
-        w: 2 + Math.floor(Math.random() * 4),
+        y: GROUND_Y + 6 + Math.random() * (VIEWPORT_HEIGHT - GROUND_Y - 10),
+        w: 2 + Math.floor(Math.random() * 5),
         h: 1 + Math.floor(Math.random() * 2),
       });
     }
@@ -146,17 +150,18 @@ export class EnvironmentSystem {
     ctx.fillStyle = this.lerpColor(GROUND_COLOR_DAY, GROUND_COLOR_NIGHT, night);
     ctx.fillRect(0, GROUND_Y, VIEWPORT_WIDTH, VIEWPORT_HEIGHT - GROUND_Y);
 
-    ctx.fillStyle = this.lerpColor('#B8A77D', '#2A2A3A', night);
+    ctx.fillStyle = this.lerpColor(GROUND_SPECK_DAY, GROUND_SPECK_NIGHT, night);
     for (const sp of this.specks) {
       let x = (sp.x + this.groundOffset) % VIEWPORT_WIDTH;
       if (x < 0) x += VIEWPORT_WIDTH;
       ctx.fillRect(Math.round(x), Math.round(sp.y), sp.w, sp.h);
     }
 
-    ctx.strokeStyle = this.lerpColor('#8C7A52', '#1F1F2F', night);
+    ctx.strokeStyle = this.lerpColor(GROUND_LINE_DAY, GROUND_LINE_NIGHT, night);
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(0, GROUND_Y);
-    ctx.lineTo(VIEWPORT_WIDTH, GROUND_Y);
+    ctx.moveTo(0, GROUND_Y + 0.5);
+    ctx.lineTo(VIEWPORT_WIDTH, GROUND_Y + 0.5);
     ctx.stroke();
 
     for (const c of this.clouds) {
