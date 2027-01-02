@@ -1,5 +1,5 @@
 :root {
-  --bg-page: #1a1d28;
+  --bg-page: #10131c;
   --bg-stage: #f7f7f7;
   --fg-main: #16181d;
   --fg-muted: #4b5260;
@@ -21,9 +21,11 @@
 
 html,
 body {
-  height: 100%;
   width: 100%;
+  height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
 }
 
 body {
@@ -34,13 +36,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: manipulation;
-  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
   font-family: inherit;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 ul {

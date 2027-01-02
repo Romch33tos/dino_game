@@ -5,12 +5,15 @@ function isInteractiveTarget(target: EventTarget | null): boolean {
   return Boolean(target.closest('.overlay, button, .btn, .btn-mute'));
 }
 
+const SWIPE_THRESHOLD_PX = 24;
+
 export class InputManager {
   private downPressed = false;
-  private touchStartY = 0;
   private touchStartX = 0;
+  private touchStartY = 0;
   private touchId: number | null = null;
   private touchActive = false;
+  private duckTriggered = false;
 
   constructor(private readonly bus: EventBus) {}
 
@@ -19,7 +22,7 @@ export class InputManager {
     window.addEventListener('keyup', this.onKeyUp);
     window.addEventListener('pointerdown', this.onPointerDown);
     window.addEventListener('touchstart', this.onTouchStart, { passive: true });
-    window.addEventListener('touchmove', this.onTouchMove, { passive: false });
+    window.addEventListener('touchmove', this.onTouchMove, { passive: true });
     window.addEventListener('touchend', this.onTouchEnd, { passive: true });
     window.addEventListener('touchcancel', this.onTouchCancel, { passive: true });
   }
@@ -71,6 +74,7 @@ export class InputManager {
     this.touchStartX = t.clientX;
     this.touchStartY = t.clientY;
     this.touchActive = true;
+    this.duckTriggered = false;
   };
 
   private onTouchMove = (e: TouchEvent): void => {
@@ -79,10 +83,8 @@ export class InputManager {
     if (!t) return;
     const dy = t.clientY - this.touchStartY;
     const dx = t.clientX - this.touchStartX;
-    if (dy > 30 && Math.abs(dy) > Math.abs(dx)) {
-      e.preventDefault();
-      this.touchActive = false;
-      this.touchId = null;
+    if (!this.duckTriggered && dy > SWIPE_THRESHOLD_PX && Math.abs(dy) > Math.abs(dx)) {
+      this.duckTriggered = true;
       this.bus.emit('input:duck:start', undefined);
     }
   };
@@ -94,21 +96,34 @@ export class InputManager {
     const dx = t.clientX - this.touchStartX;
     const dy = t.clientY - this.touchStartY;
     this.touchId = null;
-    if (this.touchActive) {
-      this.touchActive = false;
-      if (Math.abs(dx) < 25 && Math.abs(dy) < 25) {
-        this.bus.emit('input:jump', undefined);
+    if (!this.touchActive) return;
+    this.touchActive = false;
+
+    const wasSwipeDown = dy > SWIPE_THRESHOLD_PX && Math.abs(dy) > Math.abs(dx);
+
+    if (wasSwipeDown || this.duckTriggered) {
+      if (!this.duckTriggered) {
+        this.bus.emit('input:duck:start', undefined);
       }
-    } else {
       this.bus.emit('input:duck:end', undefined);
+      this.duckTriggered = false;
+      return;
     }
+
+    if (Math.abs(dx) < SWIPE_THRESHOLD_PX && Math.abs(dy) < SWIPE_THRESHOLD_PX) {
+      this.bus.emit('input:jump', undefined);
+    }
+    this.duckTriggered = false;
   };
 
   private onTouchCancel = (): void => {
     if (this.touchId !== null || this.touchActive) {
       this.touchId = null;
       this.touchActive = false;
-      this.bus.emit('input:duck:end', undefined);
+      if (this.duckTriggered) {
+        this.duckTriggered = false;
+        this.bus.emit('input:duck:end', undefined);
+      }
     }
   };
 }
