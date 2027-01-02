@@ -46,10 +46,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  max-width: 420px;
-  padding: 18px 18px 20px;
+  max-width: 360px;
+  padding: 16px;
   background: #ffffff;
   border: 2px solid var(--border);
   border-radius: 16px;
@@ -58,7 +58,7 @@
 }
 
 .title {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: 0.5px;
   color: var(--fg-main);
@@ -72,7 +72,7 @@
 }
 
 .overlay-title {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   color: var(--fg-main);
 }
@@ -82,7 +82,7 @@
   flex-direction: column;
   gap: 7px;
   width: 100%;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--fg-main);
   text-align: left;
@@ -103,7 +103,7 @@
 
 .about-text {
   width: 100%;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: var(--fg-main);
   text-align: left;
@@ -121,59 +121,12 @@
 
 @media (max-width: 900px) {
   .overlay {
-    position: fixed;
-    inset: 0;
-    padding: 20px 16px;
-    background: rgba(247, 247, 247, 0.97);
+    padding: 12px;
   }
 
   .menu-card {
-    max-width: 360px;
-    padding: 20px 16px;
-    gap: 12px;
-  }
-
-  .title {
-    font-size: 24px;
-  }
-
-  .overlay-title {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 420px) {
-  .menu-card {
-    padding: 16px 14px;
-    gap: 10px;
-  }
-
-  .title {
-    font-size: 22px;
-  }
-
-  .subtitle {
-    font-size: 12px;
-  }
-
-  .menu-buttons {
-    gap: 8px;
-  }
-
-  .btn {
-    padding: 11px 16px;
-    font-size: 14px;
-  }
-
-  .help-list {
-    font-size: 12.5px;
-    gap: 5px;
-  }
-}
-
-@media (max-height: 460px) {
-  .menu-card {
-    padding: 12px 16px;
+    max-width: 320px;
+    padding: 14px;
     gap: 8px;
   }
 
@@ -184,14 +137,25 @@
   .overlay-title {
     font-size: 18px;
   }
+}
 
-  .help-list {
-    font-size: 12px;
-    gap: 4px;
+@media (max-width: 420px) {
+  .menu-card {
+    padding: 12px;
+    gap: 7px;
+  }
+
+  .title {
+    font-size: 18px;
   }
 
   .btn {
     padding: 9px 14px;
     font-size: 13px;
+  }
+
+  .help-list {
+    font-size: 11.5px;
+    gap: 4px;
   }
 }
