@@ -4,7 +4,7 @@
   gap: 10px;
   width: 100%;
   max-width: 280px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .btn {
@@ -56,4 +56,20 @@
 
 .btn-mute:hover {
   border-color: var(--accent);
+}
+
+@media (max-width: 420px) {
+  .btn-mute {
+    width: 36px;
+    height: 36px;
+    top: 8px;
+    left: 8px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .btn-mute {
+    position: fixed;
+  }
 }
