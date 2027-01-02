@@ -24,9 +24,6 @@
 
 @media (max-width: 900px) {
   .hud {
-    position: fixed;
-    top: calc(10px + env(safe-area-inset-top, 0px));
-    right: calc(12px + env(safe-area-inset-right, 0px));
     font-size: 17px;
   }
 }
