@@ -22,8 +22,11 @@
   color: var(--accent);
 }
 
-@media (max-width: 900px) and (orientation: landscape) {
+@media (max-width: 900px) {
   .hud {
+    position: fixed;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
     font-size: 13px;
   }
 }
