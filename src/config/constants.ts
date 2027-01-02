@@ -3,7 +3,7 @@ import type { CollisionPadding, PteroElevation } from '@app-types/game.types';
 export const VIEWPORT_WIDTH = 600;
 export const VIEWPORT_HEIGHT = 400;
 
-export const GROUND_Y = 315;
+export const GROUND_Y = 330;
 export const GROUND_HEIGHT = VIEWPORT_HEIGHT - GROUND_Y;
 
 export const DINO_BASE_X = 100;
@@ -29,9 +29,9 @@ export const OBSTACLE_GAP_SPEED_FACTOR = 0.75;
 export const FIRST_OBSTACLE_DELAY = 700;
 
 export const PTERO_ELEVATIONS: readonly PteroElevation[] = [
-  { y: 240, dodgeableByDuck: true },
-  { y: 280, dodgeableByDuck: false },
-  { y: 290, dodgeableByDuck: false },
+  { y: 250, dodgeableByDuck: true },
+  { y: 292, dodgeableByDuck: false },
+  { y: 302, dodgeableByDuck: false },
 ];
 
 export const DINO_PADDING_RUN: CollisionPadding = { horizontal: 0.1, vertical: 0.15 };
@@ -49,12 +49,20 @@ export const GROUND_SEGMENTS = 2;
 export const GROUND_SEGMENT_WIDTH = VIEWPORT_WIDTH;
 
 export const DAY_NIGHT_CYCLE_SECONDS = 90;
-export const SKY_DAY_TOP = '#87CEEB';
-export const SKY_DAY_BOTTOM = '#E0F6FF';
-export const SKY_NIGHT_TOP = '#0B1026';
-export const SKY_NIGHT_BOTTOM = '#1B2440';
-export const GROUND_COLOR_DAY = '#D9C9A3';
-export const GROUND_COLOR_NIGHT = '#3A3A4A';
+
+export const SKY_DAY_TOP = '#A8E1FF';
+export const SKY_DAY_BOTTOM = '#ECF9FF';
+export const SKY_NIGHT_TOP = '#162447';
+export const SKY_NIGHT_BOTTOM = '#2A3A6A';
+
+export const GROUND_COLOR_DAY = '#F2DFB6';
+export const GROUND_COLOR_NIGHT = '#5A5A72';
+
+export const GROUND_LINE_DAY = '#A78F5E';
+export const GROUND_LINE_NIGHT = '#32324A';
+
+export const GROUND_SPECK_DAY = '#C9B283';
+export const GROUND_SPECK_NIGHT = '#454560';
 
 export const PARTICLE_POOL_SIZE = 128;
 export const DUST_SPAWN_INTERVAL_SEC = 0.12;
